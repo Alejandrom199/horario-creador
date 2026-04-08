@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗓️Horario Creator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="menu">
+        <div class="menu-item tiene-submenu">
+            <a href="#">✏️ Editar</a>
+            <div class="submenu">
+                <a href="#" onclick="addRow()">+ Fila</a>
+                <a href="#" onclick="addColumn()">+ Columna</a>
+                <a href="#" onclick="removeRow()">- Fila</a>
+                <a href="#" onclick="removeColumn()">- Columna</a>
+            </div>
+        </div>
+
+        <div class="menu-item tiene-submenu">
+            <a href="#">📄 Exportar a</a>
+            <div class="submenu">
+                <a href="#" onclick="exportToPDF()">PDF</a>
+                <a href="#" onclick="exportToPNG()">PNG</a>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <!-- Input real oculto -->
+            <input type="file" id="file-input" accept=".json" onchange="loadData(event)" style="display: none;">
+
+            <!-- Label que actúa como botón -->
+            <label for="file-input" class="custom-file-upload">📂 Cargar archivo</label>
+        </div>
+
+        <div class="menu-item">
+            <button onclick="saveData()">💾 Guardar Datos</button>
+        </div>
+
+    </nav>
+
+
+    <!-- Lienzo de celdas -->
+    <div style="overflow-x: auto; max-width: 100%;">
+        <div id="container" class="container"></div>
+    </div>
+
+    <!-- Opciones de celda -->
+    <div class="input-container" style="display: none;">
+        <textarea rows="10" cols="50" id="text-input" placeholder="ingrese aquí su texto" title="Area de texto"></textarea>
+
+        <button onclick="toggleMas()" title="Aumentar tamaño">➕</button>
+        <input type="text" id="text-size-input" readonly style="width: 60px;">
+        <button onclick="toggleMenos()" title="Disminuir tamaño">➖</button>
+
+        <button onclick="toggleBold()" title="Negrita"><b>B</b></button>
+
+        <input type="color" id="text-color-picker" title="Color de texto" style="width: 40px; cursor: pointer;">
+
+        <button onclick="saveText()" title="Guardar texto">💾</button>
+    </div>
+    
+    <script src="main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
